@@ -1,5 +1,3 @@
-# crud/orders.py
-
 from core.db_settings import execute_query
 
 

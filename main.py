@@ -1,6 +1,5 @@
 import asyncio
 
-from core.config import DB_NAME, DB_PASS, DB_USER
 from utils import menus
 from auth import login
 from crud import cars, users, orders
@@ -91,9 +90,8 @@ async def show_auth_menu():
 
 
 if __name__ == "__main__":
-    execute_query(models.users)
-    execute_query(models.cars)
-    execute_query(models.orders)
-    print(DB_NAME, DB_USER, DB_PASS)
+    # execute_query(models.users)
+    # execute_query(models.cars)
+    # execute_query(models.orders)
 
     asyncio.run(show_auth_menu())
