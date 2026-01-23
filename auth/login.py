@@ -1,9 +1,11 @@
+import logging
 from typing import Any
-
 from psycopg2.extras import DictRow
 
 from core.config import ADMIN_USERNAME, ADMIN_PASSWORD
 from core.db_settings import execute_query
+
+logger = logging.getLogger(__name__)
 
 
 async def register() -> bool:
@@ -18,10 +20,12 @@ async def register() -> bool:
     params: tuple[str, str] = (username, password,)
 
     if execute_query(query=query, params=params):
-        print("Successfully registered ✅")
+        # print("Successfully registered ✅")
+        logger.debug('user successfully registered')
         return True
     else:
-        print("Something went wrong, try again later ❌")
+        # print("Something went wrong, try again later ❌")
+        logger.warning('incorrect type, must be a string')
         return False
 
 

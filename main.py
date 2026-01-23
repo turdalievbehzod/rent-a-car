@@ -1,4 +1,5 @@
 import asyncio
+import logging
 
 from utils import menus
 from auth import login
@@ -6,6 +7,15 @@ from crud import cars, users, orders
 from core import models
 from core.db_settings import execute_query
 
+
+logging.basicConfig(
+    level="DEBUG",
+    filename="logs.log",
+    filemode="a",
+    format="%(asctime)s | %(levelname)s | %(message)s"
+)
+
+logger = logging.getLogger(__name__)
 
 async def show_user_menu():
     print(menus.user_menu)
@@ -36,6 +46,7 @@ async def show_admin_menu():
     elif option == "2":
         name = input("Car name: ")
         price = int(input("Price: "))
+        logger.error("incorrect type, must be an integer")
         cars.add_car(name, price)
 
     elif option == "3":
@@ -46,7 +57,7 @@ async def show_admin_menu():
         user_id = int(input("User ID: "))
         car_id = int(input("Car ID: "))
         orders.create_order(user_id, car_id)
-
+        logger.error('incorrect type, must be an integer')
     elif option == "5":
         for order in orders.get_all_orders(active_only=True):
             print(order)
@@ -72,7 +83,6 @@ async def show_admin_menu():
 async def show_auth_menu():
     print(menus.auth_menu)
     option = input("Choose: ")
-
     if option == "1":
         await login.register()
 
@@ -93,5 +103,5 @@ if __name__ == "__main__":
     # execute_query(models.users)
     # execute_query(models.cars)
     # execute_query(models.orders)
-
+    logger.debug('Code successfully runned')
     asyncio.run(show_auth_menu())

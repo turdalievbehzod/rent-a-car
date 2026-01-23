@@ -1,4 +1,7 @@
 from core.db_settings import execute_query
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 def create_user(username: str, password: str, role: str = "user"):

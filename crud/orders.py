@@ -1,5 +1,7 @@
 from core.db_settings import execute_query
+import logging
 
+logger = logging.getLogger(__name__)
 
 def create_order(user_id: int, car_id: int):
     query = """
